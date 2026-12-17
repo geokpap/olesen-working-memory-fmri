@@ -2,7 +2,7 @@
 
 MATLAB analysis and figure-generation code for the manuscript *Divergent changes in spatial recall and functional coupling after childhood acute lymphoblastic leukemia and medulloblastoma*.
 
-The repository contains root-level figure and behavioral scripts, the `Figure5bc/` follow-up package, and the `Additional_Olesen_Code/` behavioral and imaging analysis packages.
+The repository contains MATLAB figure and behavioral scripts, behavioral and neuroimaging analysis packages at the repository root, and the `Figure5bc/` recall-coupling follow-up package.
 
 ## Figure scripts
 
@@ -14,36 +14,36 @@ The repository contains root-level figure and behavioral scripts, the `Figure5bc
 | [`plot_figure2.m`](plot_figure2.m) | Figures 2a–d. Paired WM5 accuracy, between-group change, response initiation, and serial-position accuracy. Uses the saved `figure2_bootstrap_plan.mat` input (obtain separately if not available in your local copy). |
 | [`plot_figure3.m`](plot_figure3.m) | Figures 3a–c. Paired MB accuracy and longitudinal accuracy trajectories. |
 | [`Figure5bc/+ppi_followup/plot_figure5.m`](Figure5bc/+ppi_followup/plot_figure5.m) | Figures 5b–c. Condition-specific recall coupling and adjusted associations between WM5 coupling decreases and accuracy gains. |
-| [`figures.figure4`](Additional_Olesen_Code/+figures/figure4.m) | Two-panel visualization of learning-phase activation clusters. |
-| [`figures.brain_maps`](Additional_Olesen_Code/+figures/brain_maps.m) | Visualization of activation and PPI clusters in MNI space. |
-| [`figures.supplementary_figure1`](Additional_Olesen_Code/+figures/supplementary_figure1.m) | Supplementary Figure 1. Earlier MB comparison. |
-| [`training_assigned.Olesen_plot_assigned_WM5`](Additional_Olesen_Code/+training_assigned/Olesen_plot_assigned_WM5.m) | Supplementary Figure 2. Training-assigned paired-score display. |
+| [`figures.figure4`](+figures/figure4.m) | Two-panel visualization of learning-phase activation clusters. |
+| [`figures.brain_maps`](+figures/brain_maps.m) | Visualization of activation and PPI clusters in MNI space. |
+| [`figures.supplementary_figure1`](+figures/supplementary_figure1.m) | Supplementary Figure 1. Earlier MB comparison. |
+| [`training_assigned.Olesen_plot_assigned_WM5`](+training_assigned/Olesen_plot_assigned_WM5.m) | Supplementary Figure 2. Training-assigned paired-score display. |
 
 ## Study data and access restrictions
 
-Reproducing the study results requires authorized access to the study data described in the manuscript’s Data Availability statement. Behavioral, clinical and neuroimaging datasets, participant rosters, patient-derived result tables, seed masks and saved resampling plans are not distributed with the code. Store authorized inputs and generated outputs outside the repository. The included contrast-definition JSON files specify task design and contrast weights.
+Reproducing the study results requires authorized access to the study data described in the manuscript’s Data Availability statement. Behavioral, clinical and neuroimaging datasets, participant rosters, separate result-table files, seed masks and saved resampling plans are not provided in this repository. Store authorized inputs and generated outputs outside the repository. The included contrast-definition JSON files specify task design and contrast weights.
 
-## Additional analysis packages and software
+## Analysis packages and software
 
 | Package | Purpose |
 |---|---|
-| `Additional_Olesen_Code/+behavior_scoring/` | Parse task logs; score exact recall, response initiation, and serial position; calculate Figure 2 summaries. |
-| `Additional_Olesen_Code/+behavior_models/` | Paired binomial random-intercept models, three-way likelihood-ratio tests, Holm families, covariate sensitivity models, longitudinal MB timepoint models, paired intervals, and Supplementary Table 2. |
-| `Additional_Olesen_Code/+training_assigned/` | Training assignment reconciliation, unadjusted assignment-restricted comparisons, within-SJMB12 training versus waitlist analysis, and Supplementary Figure 2 rendering. |
-| `Additional_Olesen_Code/+activation_preprocessing/` | Slice-timing correction, derivative-free first-level task modeling, motion terms and visit-level fixed effects. |
-| `Additional_Olesen_Code/+activation_groups/` | Longitudinal whole-brain activation, FLAME1, signed cluster inference, across-map correction, learning-phase adjusted TFCE, Tables 1 and S3–S5. |
-| `Additional_Olesen_Code/+ppi/` | Seed reconstruction, PPI design and FSL fits, run combination, longitudinal group comparison and Table 2 / Supplementary Table 6. |
-| `Additional_Olesen_Code/+figures/` | Activation and PPI cluster visualization, Supplementary Figure 1 and Supplementary Table 1. |
-| `Additional_Olesen_Code/+olesen/` | Shared I/O and integrity utilities. |
+| [`+behavior_scoring/`](+behavior_scoring/) | Parse task logs; score exact recall, response initiation, and serial position; calculate Figure 2 summaries. |
+| [`+behavior_models/`](+behavior_models/) | Paired binomial random-intercept models, three-way likelihood-ratio tests, Holm families, covariate sensitivity models, longitudinal MB timepoint models, paired intervals, and Supplementary Table 2. |
+| [`+training_assigned/`](+training_assigned/) | Training assignment reconciliation, unadjusted assignment-restricted comparisons, within-SJMB12 training versus waitlist analysis, and Supplementary Figure 2 rendering. |
+| [`+activation_preprocessing/`](+activation_preprocessing/) | Slice-timing correction, derivative-free first-level task modeling, motion terms and visit-level fixed effects. |
+| [`+activation_groups/`](+activation_groups/) | Longitudinal whole-brain activation, FLAME1, signed cluster inference, across-map correction, learning-phase adjusted TFCE, Tables 1 and S3–S5. |
+| [`+ppi/`](+ppi/) | Seed reconstruction, PPI design and FSL fits, run combination, longitudinal group comparison and Table 2 / Supplementary Table 6. |
+| [`+figures/`](+figures/) | Activation and PPI cluster visualization, Supplementary Figure 1 and Supplementary Table 1. |
+| [`+olesen/`](+olesen/) | Shared I/O and integrity utilities. |
 
-The `+` package names and `private/` directories are required for MATLAB function resolution. MATLAB R2023b is suitable for the intended workflow. The behavioral maximum-likelihood fitting uses Optimization Toolbox; parallel bootstrap execution optionally uses Parallel Computing Toolbox. The imaging pipelines require the appropriate FSL installation, native binaries, anatomical template and authorized inputs. Some imaging routines require a Java-enabled MATLAB session and DICOM support. No FSL executables or MRI files are distributed here.
+The `+` package names and `private/` directories are required for MATLAB function resolution. The analysis workflow uses MATLAB R2023b and FSL 6. The imaging routines also require the Image Processing Toolbox for NIfTI operations where applicable. The behavioral maximum-likelihood fitting uses Optimization Toolbox; parallel bootstrap execution optionally uses Parallel Computing Toolbox. The imaging pipelines require the appropriate FSL installation, native binaries, anatomical template and authorized inputs. Some imaging routines require a Java-enabled MATLAB session and DICOM support. No FSL executables or MRI files are distributed here.
 
-## Setup for the additional analysis packages
+## Setup
 
 From the repository root in a fresh MATLAB session:
 
 ```matlab
-addpath(fullfile(pwd,'Additional_Olesen_Code'));
+addpath(pwd);
 P = 'path/to/authorized_inputs';
 W = 'path/to/authorized_outputs';
 if ~isfolder(W), mkdir(W); end
@@ -63,11 +63,11 @@ behavior_models.table_s2(fullfile(pairedOut,'BEHAVIOR_MODELS.json'), ...
     fullfile(pairedOut,'Supplementary_Table_2.tsv'));
 
 behavior_scoring.summarize_fig2(fullfile(W,'scored'),fullfile(W,'panels'), ...
-    'MB34',fullfile(P,'bootstrap_plan.mat'));
+    'MB34',fullfile(P,'figure2_bootstrap_plan.mat'));
 
 behavior_models.paired_intervals(fullfile(P,'mb_visits.tsv'), ...
     fullfile(P,'mb_pairs.tsv'),fullfile(W,'intervals'), ...
-    fullfile(P,'bootstrap_plan.mat'));
+    fullfile(P,'figure3_bootstrap_plan.mat'));
 behavior_models.longitudinal_mb(fullfile(P,'mb_visits.tsv'), ...
     fullfile(W,'timepoints'),999,1,fullfile(P,'timepoint_random_draws.mat'));
 behavior_models.cohort_summary(fullfile(P,'assignment_roster.tsv'), ...
@@ -83,7 +83,7 @@ Required TSV schemas (header names):
 - MB pair manifest: `interval, subject, earlier_session, later_session, interval_days`.
 - Adjudicated training roster: `subject, group, protocol, assignment, include` (one row per primary participant).
 
-The paired comparison identifiers are MB34 and MB12. Visit 1 precedes visit 2; condition is Control, WM3 or WM5. The original draw plans must be supplied separately for exact numerical reproduction. The paired interval and longitudinal functions also accept an explicit empty string in the draw-plan argument to generate new deterministic draws, which need not reproduce the original bootstrap results exactly. Synthetic scoring and likelihood validation functions do not require study data.
+The paired comparison identifiers are MB34 and MB12. Visit 1 precedes visit 2; condition is Control, WM3 or WM5. The original draw plans must be supplied separately for exact numerical reproduction. The Figure 2 and Figure 3 plan filenames shown above are illustrative local paths; the files must contain the respective saved indices expected by each function. The paired interval and longitudinal functions also accept an explicit empty string in the draw-plan argument to generate new deterministic draws, which need not reproduce the original bootstrap results exactly. Synthetic scoring and likelihood validation functions do not require study data.
 
 ## Training assignment
 
@@ -124,10 +124,12 @@ setenv('FSLOUTPUTTYPE','NIFTI_GZ');
 atlasDir = fullfile(getenv('FSLDIR'),'data','atlases');
 ppi.run_corrected_ppi(fullfile(P,'ppi_runs.tsv'), ...
     fullfile(P,'seed_archive.zip'),atlasDir,fullfile(W,'ppi'),true);
-% After preflight, repeat the call with false to perform native fitting.
+% After preflight, run the model with the same inputs:
+ppi.run_corrected_ppi(fullfile(P,'ppi_runs.tsv'), ...
+    fullfile(P,'seed_archive.zip'),atlasDir,fullfile(W,'ppi'),false);
 ```
 
-The original upstream PPI results can be consumed by the `Figure5bc/` follow-up package. The two folders contain shared `+olesen` utilities. Use separate MATLAB sessions for the two packages, or verify that the utility versions are identical before placing both package roots on the path. Start a new MATLAB session or clear cached functions when changing private PPI provenance inputs.
+The original upstream PPI results can be consumed by the `Figure5bc/` follow-up package. The repository root and `Figure5bc/` contain shared `+olesen` utilities. Use separate MATLAB sessions for the main pipeline and follow-up to avoid package-path ambiguity. Start a new MATLAB session or clear cached functions when changing private PPI provenance inputs.
 
 ## Brain maps and remaining figure scripts
 
@@ -148,9 +150,9 @@ figures.table_s1(counts,covariates,fullfile(W,'Supplementary_Table_1.tsv'));
 
 | File | Purpose |
 |---|---|
-| `olesen_wm_memory_components.m` | Scores location recall and relative order in WM3 and WM5, estimates earlier-to-later changes, and runs the 12 component tests. |
-| `olesen_MB34_resampling.mat` | Required saved bootstrap and permutation indices for the primary comparison. Obtain the authorized input separately and keep it beside `olesen_wm_memory_components.m` in a local working copy. |
-| `olesen_export_trial_workbook.m` | Exports the trial rows and their recalled and missed targets to Excel. |
+| [`olesen_wm_memory_components.m`](olesen_wm_memory_components.m) | Scores location recall and relative order in WM3 and WM5, estimates earlier-to-later changes, and runs the 12 component tests. |
+| `olesen_MB34_resampling.mat` | Required saved bootstrap and permutation indices for the primary comparison. Obtain the authorized input separately and keep it beside `olesen_wm_memory_components.m` in a local working copy outside the Git repository. |
+| [`olesen_export_trial_workbook.m`](olesen_export_trial_workbook.m) | Exports the trial rows and their recalled and missed targets to Excel. |
 
 Location recall is the fraction of target locations selected at least once, regardless of order. For relative order, the analysis collapses consecutive duplicate selections and scores the order of target pairs for which both locations were selected exactly once. `estimate_pp` is expressed in percentage points. The analysis reports within-diagnosis change and the ALL-minus-MB difference in change, with Holm adjustment across the 12 tests.
 
@@ -206,10 +208,10 @@ fig = ppi_followup.plot_figure5(components, slopes, ...
 set(fig, 'Visible', 'on');
 ```
 
-The paths above are placeholders for authorized local inputs. The follow-up requires the upstream FSL PPI fit products and their accompanying manifests; extraction of NIfTI values requires MATLAB Image Processing Toolbox. If the two result tables already exist, the plotting function can be called directly without rerunning the imaging follow-up. The plotting function labels its two output panels A and B; these correspond to manuscript Figures 5b and 5c.
+The paths above are placeholders for authorized local inputs. The follow-up requires the upstream FSL PPI fit products and their accompanying manifests (`group_products.tsv`, `PPI_CLUSTERS.tsv` and `private_visit_models.tsv`). The paired covariate table contains `participant`, `group`, `baseline_age`, `sex`, `wm5_trials_v1`, `wm5_correct_v1`, `mean_fd_v1`, `wm5_trials_v2`, `wm5_correct_v2` and `mean_fd_v2`. Extraction of NIfTI values requires MATLAB Image Processing Toolbox. If the two result tables already exist, the plotting function can be called directly without rerunning the imaging follow-up. The plotting function labels its two output panels A and B; these correspond to manuscript Figures 5b and 5c.
 
-The input and result tables are not distributed. The figures and data-dependent validation tests require authorized local inputs. Some validation routines also require reference files that are not included.
+The input and result tables are not distributed. The figures and data-dependent validation tests require authorized local inputs. The full `ppi_followup.selftest` additionally requires reference tables that are not included.
 
 ## Code coverage
 
-The repository provides the analysis workflows and visualization functions listed above, including MATLAB implementations of earlier analysis programs. The trial-position and run sensitivity analysis, covariate-adjusted training-assignment analysis, and three-group imaging sensitivity analysis are not included in this version. The brain-map utilities generate cluster overlays rather than the exact final Figure 4 and Figure 5a layouts. End-to-end reproduction requires authorized study inputs and the specified software; it has not been verified for this distribution.
+The repository documents the analysis and visualization workflows listed above. Code for the run and trial-position sensitivity analysis, covariate-adjusted training-assignment analysis, and three-group imaging sensitivity analysis is not included in this release. The brain-map utilities produce cluster overlays rather than the exact final layouts of Figures 4 and 5a. Complete numerical reproduction requires authorized study inputs, reference configurations where specified, and the required software. The distributed code has not been independently rerun end to end on the study data.
