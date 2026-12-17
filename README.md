@@ -214,4 +214,4 @@ The input and result tables are not distributed. The figures and data-dependent 
 
 ## Code coverage
 
-The repository documents the analysis and visualization workflows listed above. Code for the run and trial-position sensitivity analysis, covariate-adjusted training-assignment analysis, and three-group imaging sensitivity analysis is not included in this release. The brain-map utilities produce cluster overlays rather than the exact final layouts of Figures 4 and 5a. Complete numerical reproduction requires authorized study inputs, reference configurations where specified, and the required software. The distributed code has not been independently rerun end to end on the study data.
+The repository provides the analysis and visualization workflows described above. The current release does not include the run and trial-position sensitivity analysis, covariate-adjusted training-assignment analysis, or three-group imaging sensitivity analysis. The brain-map utilities generate cluster overlays rather than the final composite figure layouts. Numerical reproduction requires authorized access to the study data, reference configurations, and specified software.
