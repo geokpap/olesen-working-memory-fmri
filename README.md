@@ -2,7 +2,7 @@
 
 MATLAB analysis and figure-generation code for the manuscript *Divergent changes in spatial recall and functional coupling after childhood acute lymphoblastic leukemia and medulloblastoma*.
 
-The repository contains root-level figure and behavioral scripts, the `Figure5bc/` follow-up package, and the `Additional_Olesen_Code/` behavioral and imaging analysis packages. Some MATLAB implementations are translations of earlier analysis programs; see the version and source notes below.
+The repository contains root-level figure and behavioral scripts, the `Figure5bc/` follow-up package, and the `Additional_Olesen_Code/` behavioral and imaging analysis packages.
 
 ## Figure scripts
 
@@ -14,14 +14,14 @@ The repository contains root-level figure and behavioral scripts, the `Figure5bc
 | [`plot_figure2.m`](plot_figure2.m) | Figures 2a–d. Paired WM5 accuracy, between-group change, response initiation, and serial-position accuracy. Uses the saved `figure2_bootstrap_plan.mat` input (obtain separately if not available in your local copy). |
 | [`plot_figure3.m`](plot_figure3.m) | Figures 3a–c. Paired MB accuracy and longitudinal accuracy trajectories. |
 | [`Figure5bc/+ppi_followup/plot_figure5.m`](Figure5bc/+ppi_followup/plot_figure5.m) | Figures 5b–c. Condition-specific recall coupling and adjusted associations between WM5 coupling decreases and accuracy gains. |
-| [`figures.figure4`](Additional_Olesen_Code/+figures/figure4.m) | Archived two-panel Figure 4 renderer; not the final three-panel artwork. |
-| [`figures.brain_maps`](Additional_Olesen_Code/+figures/brain_maps.m) | General cluster-map renderer for Figures 4 and 5a; not the exact final plotting implementation. |
+| [`figures.figure4`](Additional_Olesen_Code/+figures/figure4.m) | Two-panel visualization of learning-phase activation clusters. |
+| [`figures.brain_maps`](Additional_Olesen_Code/+figures/brain_maps.m) | Visualization of activation and PPI clusters in MNI space. |
 | [`figures.supplementary_figure1`](Additional_Olesen_Code/+figures/supplementary_figure1.m) | Supplementary Figure 1. Earlier MB comparison. |
 | [`training_assigned.Olesen_plot_assigned_WM5`](Additional_Olesen_Code/+training_assigned/Olesen_plot_assigned_WM5.m) | Supplementary Figure 2. Training-assigned paired-score display. |
 
 ## Study data and access restrictions
 
-Reproducing the study results requires authorized access to the study data described in the manuscript’s Data Availability statement. Participant-level behavioral and clinical records, MRI images, patient-derived numerical input and output tables (including aggregate result tables), seed masks, participant rosters, trial logs, allocation workbooks, saved resampling matrices, and private provenance files are not intended for distribution in this repository. Keep them, along with all generated outputs, in an authorized study-data directory outside the repository. The two contrast-definition JSON files in `Additional_Olesen_Code/` contain methodological design information only. Some archived scripts contain study-specific methodological checks, cluster-selection constants or validation references; these must be reviewed for institutional release authorization. No confidential inputs are provided by this README.
+Reproducing the study results requires authorized access to the study data described in the manuscript’s Data Availability statement. Behavioral, clinical and neuroimaging datasets, participant rosters, patient-derived result tables, seed masks and saved resampling plans are not distributed with the code. Store authorized inputs and generated outputs outside the repository. The included contrast-definition JSON files specify task design and contrast weights.
 
 ## Additional analysis packages and software
 
@@ -33,7 +33,7 @@ Reproducing the study results requires authorized access to the study data descr
 | `Additional_Olesen_Code/+activation_preprocessing/` | Slice-timing correction, derivative-free first-level task modeling, motion terms and visit-level fixed effects. |
 | `Additional_Olesen_Code/+activation_groups/` | Longitudinal whole-brain activation, FLAME1, signed cluster inference, across-map correction, learning-phase adjusted TFCE, Tables 1 and S3–S5. |
 | `Additional_Olesen_Code/+ppi/` | Seed reconstruction, PPI design and FSL fits, run combination, longitudinal group comparison and Table 2 / Supplementary Table 6. |
-| `Additional_Olesen_Code/+figures/` | Archived two-learning-panel Figure 4 renderer with external selection, supplementary Figure 1, Supplementary Table 1, and new general cluster-map rendering helper. |
+| `Additional_Olesen_Code/+figures/` | Activation and PPI cluster visualization, Supplementary Figure 1 and Supplementary Table 1. |
 | `Additional_Olesen_Code/+olesen/` | Shared I/O and integrity utilities. |
 
 The `+` package names and `private/` directories are required for MATLAB function resolution. MATLAB R2023b is suitable for the intended workflow. The behavioral maximum-likelihood fitting uses Optimization Toolbox; parallel bootstrap execution optionally uses Parallel Computing Toolbox. The imaging pipelines require the appropriate FSL installation, native binaries, anatomical template and authorized inputs. Some imaging routines require a Java-enabled MATLAB session and DICOM support. No FSL executables or MRI files are distributed here.
@@ -83,7 +83,7 @@ Required TSV schemas (header names):
 - MB pair manifest: `interval, subject, earlier_session, later_session, interval_days`.
 - Adjudicated training roster: `subject, group, protocol, assignment, include` (one row per primary participant).
 
-The paired comparison identifiers are MB34 and MB12. Visit 1 precedes visit 2; condition is Control, WM3 or WM5. The original draw plans must be supplied separately for exact numerical reproduction. The paired interval and longitudinal functions also accept an explicit empty string in the draw-plan argument to generate new deterministic draws, which need not reproduce the archived bootstrap results exactly. The archived scoring and likelihood synthetic validation functions remain available; these do not need real patient data.
+The paired comparison identifiers are MB34 and MB12. Visit 1 precedes visit 2; condition is Control, WM3 or WM5. The original draw plans must be supplied separately for exact numerical reproduction. The paired interval and longitudinal functions also accept an explicit empty string in the draw-plan argument to generate new deterministic draws, which need not reproduce the original bootstrap results exactly. Synthetic scoring and likelihood validation functions do not require study data.
 
 ## Training assignment
 
@@ -131,9 +131,9 @@ The original upstream PPI results can be consumed by the `Figure5bc/` follow-up 
 
 ## Brain maps and remaining figure scripts
 
-`figures.figure4` is the archived two-learning-panel renderer, adapted to require external selected-cluster parameters rather than embedding the original result geometry. Its arguments are `template, archive, out, cases, titles`, with two rows of `[COPE cluster_id extent peak_x peak_y peak_z]` in `cases` and two corresponding title strings in a cell array. It is not the final three-panel renderer.
+`figures.figure4` renders two learning-phase activation panels using externally supplied cluster parameters. Its arguments are `template, archive, out, cases, titles`, with two rows of `[COPE cluster_id extent peak_x peak_y peak_z]` in `cases` and two corresponding title strings in a cell array.
 
-`figures.brain_maps` is a newly written general MNI cluster overlay renderer for use with Figures 4 and 5a. It accepts an authorized selection TSV with `zmap, indexmap, cluster_id, peak_x_mm, peak_y_mm, peak_z_mm, title, sign`. `sign` is +1 or -1 to convert the supplied signed statistic map to positive cluster values. For a map already sign-reversed, use +1. The renderer requires the actual signed Z maps and index masks, produces orthogonal slices, and does not include study-specific selected coordinates or results. It is not the exact final artwork code and its output should be checked against the manuscript before use. Its color scales are per cluster, not necessarily those of the final published display.
+`figures.brain_maps` renders MNI cluster overlays for activation and PPI results. It accepts an authorized selection TSV with `zmap, indexmap, cluster_id, peak_x_mm, peak_y_mm, peak_z_mm, title, sign`. `sign` is +1 or -1 to convert the supplied signed statistic map to positive cluster values. For a map already sign-reversed, use +1. The renderer requires the actual signed Z maps and index masks, produces orthogonal slices, and does not include study-specific selected coordinates or results. Color scales are determined separately for each cluster.
 
 ```matlab
 figures.brain_maps(fullfile(P,'MNI152_T1_2mm.nii.gz'), ...
@@ -206,32 +206,10 @@ fig = ppi_followup.plot_figure5(components, slopes, ...
 set(fig, 'Visible', 'on');
 ```
 
-The paths above are placeholders for authorized local inputs. The follow-up requires the upstream FSL PPI fit products and their accompanying manifests; extraction of NIfTI values requires MATLAB Image Processing Toolbox. If the two result tables already exist, the plotting function can be called directly without rerunning the imaging follow-up. The archived plotting function labels these panels A and B, corresponding to Figures 5b and 5c in the manuscript.
+The paths above are placeholders for authorized local inputs. The follow-up requires the upstream FSL PPI fit products and their accompanying manifests; extraction of NIfTI values requires MATLAB Image Processing Toolbox. If the two result tables already exist, the plotting function can be called directly without rerunning the imaging follow-up. The plotting function labels its two output panels A and B; these correspond to manuscript Figures 5b and 5c.
 
-The patient-derived input and result tables are not distributed. Consequently, the figures and complete validation tests cannot be reproduced from the repository alone. The archived follow-up code contains cluster-selection constants and validation references, including hashes and expected reference results in `selftest.m`. These are not participant-level datasets, but must be reviewed for institutional release authorization. Keep all restricted inputs and generated outputs outside the repository.
+The input and result tables are not distributed. The figures and data-dependent validation tests require authorized local inputs. Some validation routines also require reference files that are not included.
 
-## Version and coverage notes
+## Code coverage
 
-The source companion predates parts of the December manuscript. The final trial-level run/trial-position sensitivity analysis, adjusted training-assigned standardized accuracy and delta-method interval, three-group imaging sensitivity analyses, and exact final Figure 4c / Figure 5a plotting code were not recovered. They are not claimed to be covered here. The existing paired-model code is not a substitute for those later analyses. Add their original scripts once available.
-
-Study-output validation scripts with embedded reference results were deliberately excluded from `Additional_Olesen_Code/`. This extraction was checked against archived source checksums; modifications are documented below. No full MATLAB or FSL execution against the protected study data was performed for this package. Complete reproducibility requires the original authorized inputs, native software, resampling plans and remaining final-analysis sources.
-
-## Source and release changes
-
-Source: archived `Olesen_MATLAB_Author_Companion.html` (November 29, 2026). The two design-only contrast JSON files are from `Olesen_Author_Code_Companion.html`. The unchanged MATLAB source files were extracted without changing their archived bytes; the original hashes were verified at extraction. The modified scripts below (paths relative to `Additional_Olesen_Code/`) are public-release adaptations, not claimed to be byte-identical historical scripts.
-
-| File | Change |
-|---|---|
-| `+behavior_models/paired_intervals.m` | Require an explicit authorized bootstrap-plan path, or explicit empty string for fresh draws. |
-| `+behavior_models/longitudinal_mb.m` | Require explicit draw-plan path or explicit empty string for fresh draws when the original fixed plan would otherwise be selected. |
-| `+behavior_scoring/summarize_fig2.m` | Require an explicit authorized bootstrap-plan path. |
-| `+training_assigned/compare_waitlist.m` | Require explicit authorized inputs; remove default distributed transition-table path. |
-| `+figures/figure4.m` | Require private case parameters and titles; preserve archived two-panel plotting logic. |
-| `+ppi/private/ppi_config.m` | Read original private provenance via `OLESEN_PPI_PROVENANCE`. |
-| `+ppi/run_corrected_ppi.m` | Include external provenance file checksum in local job signature. |
-| `+ppi/report_tables.m` | Read manuscript cluster-label mapping via `OLESEN_PPI_TARGET_LABELS`, otherwise use atlas cortical labels. |
-| `+figures/brain_maps.m` | New generic renderer, not exact historical artwork. |
-
-Excluded study-result validation files: `+behavior_models/validate_study_outputs.m`, `+training_assigned/selftest.m`, `+training_assigned/waitlist_selftest.m`, `+ppi/selftest.m`. No private study-data artifacts are included. The code retains methodological constants and cohort-size checks needed for the reported design.
-
-This is an archive-based MATLAB implementation. The newer analyses listed in the version and coverage notes above remain to be recovered from their actual source. Static inspection and hash verification are not a full MATLAB/FSL execution audit.
+The repository provides the analysis workflows and visualization functions listed above, including MATLAB implementations of earlier analysis programs. The trial-position and run sensitivity analysis, covariate-adjusted training-assignment analysis, and three-group imaging sensitivity analysis are not included in this version. The brain-map utilities generate cluster overlays rather than the exact final Figure 4 and Figure 5a layouts. End-to-end reproduction requires authorized study inputs and the specified software; it has not been verified for this distribution.
